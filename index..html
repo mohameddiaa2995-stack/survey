@@ -1,0 +1,383 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تقييم خدمة الصيانة</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f3f5f9;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .survey-card {
+      max-width: 950px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      width: 280px;
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    .title {
+      text-align: center;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .sub-title {
+      text-align: center;
+      color: #777;
+      margin-bottom: 35px;
+    }
+
+    .question-box {
+      background: #fafafa;
+      border: 1px solid #eee;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .question-title {
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #222;
+    }
+
+    .rating {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: start;
+      gap: 5px;
+    }
+
+    .rating input {
+      display: none;
+    }
+
+    .rating label {
+      font-size: 30px;
+      color: #ccc;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .rating input:checked~label,
+    .rating label:hover,
+    .rating label:hover~label {
+      color: #ffc107;
+    }
+
+    .btn-submit {
+      background: #d71920;
+      border: none;
+      padding: 14px 50px;
+      font-size: 18px;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+
+    .btn-submit:hover {
+      background: #b31218;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      background: #d1e7dd;
+      color: #0f5132;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="survey-card">
+
+      <!-- Logo -->
+      <img src="logo.png" class="logo" alt="Company Logo">
+
+      <!-- Title -->
+      <h2 class="title">تقييم خدمة الصيانة</h2>
+
+      <p class="sub-title">
+        رأيك يهمنا لتحسين جودة الخدمة
+      </p>
+
+      <form id="surveyForm">
+
+        <!-- Customer Info -->
+        <div class="row mb-4">
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">اسم العميل</label>
+            <input type="text" class="form-control" id="name" required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">رقم الهاتف</label>
+            <input type="text" class="form-control" id="phone" required>
+          </div>
+
+        </div>
+
+        <!-- Questions -->
+
+        <!-- Q1 -->
+        <div class="question-box">
+          <div class="question-title">
+            1. كيف تقيم سهولة حجز موعد الصيانة؟
+          </div>
+
+          <div class="rating">
+            <input type="radio" name="q1" value="5" id="q1-5">
+            <label for="q1-5">★</label>
+
+            <input type="radio" name="q1" value="4" id="q1-4">
+            <label for="q1-4">★</label>
+
+            <input type="radio" name="q1" value="3" id="q1-3">
+            <label for="q1-3">★</label>
+
+            <input type="radio" name="q1" value="2" id="q1-2">
+            <label for="q1-2">★</label>
+
+            <input type="radio" name="q1" value="1" id="q1-1">
+            <label for="q1-1">★</label>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-box">
+          <div class="question-title">
+            2. كيف تقيم استقبال موظفي الخدمة؟
+          </div>
+
+          <select class="form-select" id="q2">
+            <option>ممتاز</option>
+            <option>جيد جداً</option>
+            <option>جيد</option>
+            <option>ضعيف</option>
+          </select>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-box">
+          <div class="question-title">
+            3. هل تم شرح الأعمال المطلوبة بوضوح؟
+          </div>
+
+          <select class="form-select" id="q3">
+            <option>نعم</option>
+            <option>لا</option>
+          </select>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-box">
+          <div class="question-title">
+            4. تقييم سرعة إنجاز الصيانة
+          </div>
+
+          <input type="range" class="form-range" min="1" max="10" id="q4">
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-box">
+          <div class="question-title">
+            5. هل تم تسليم السيارة في الوقت المحدد؟
+          </div>
+
+          <select class="form-select" id="q5">
+            <option>نعم</option>
+            <option>لا</option>
+          </select>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-box">
+          <div class="question-title">
+            6. كيف تقيم جودة أعمال الصيانة؟
+          </div>
+
+          <select class="form-select" id="q6">
+            <option>ممتاز</option>
+            <option>جيد جداً</option>
+            <option>جيد</option>
+            <option>ضعيف</option>
+          </select>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-box">
+          <div class="question-title">
+            7. هل كانت تكلفة الصيانة مناسبة؟
+          </div>
+
+          <select class="form-select" id="q7">
+            <option>نعم</option>
+            <option>لا</option>
+          </select>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question-box">
+          <div class="question-title">
+            8. كيف تقيم نظافة السيارة بعد الصيانة؟
+          </div>
+
+          <select class="form-select" id="q8">
+            <option>ممتاز</option>
+            <option>جيد جداً</option>
+            <option>جيد</option>
+            <option>ضعيف</option>
+          </select>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question-box">
+          <div class="question-title">
+            9. هل تنصح الآخرين بالتعامل معنا؟
+          </div>
+
+          <select class="form-select" id="q9">
+            <option>نعم</option>
+            <option>لا</option>
+          </select>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question-box">
+          <div class="question-title">
+            10. كيف تقيم التواصل والمتابعة؟
+          </div>
+
+          <select class="form-select" id="q10">
+            <option>ممتاز</option>
+            <option>جيد جداً</option>
+            <option>جيد</option>
+            <option>ضعيف</option>
+          </select>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question-box">
+          <div class="question-title">
+            11. ملاحظات أو اقتراحات
+          </div>
+
+          <textarea class="form-control" rows="5" id="q11"></textarea>
+        </div>
+
+        <!-- Button -->
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-danger btn-submit">
+            إرسال التقييم
+          </button>
+        </div>
+
+        <!-- Success -->
+        <div class="success-message" id="successMessage">
+          ✅ تم إرسال التقييم بنجاح
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- Script -->
+  <script>
+
+    const scriptURL = "https://script.google.com/macros/library/d/1rN2GYBLHubLXSb0lAiLHFxk3TyXJzNhuN6N7MofzqCQ8krqVeBwApukU/1";
+
+    document.getElementById("surveyForm")
+      .addEventListener("submit", async function (e) {
+
+        e.preventDefault();
+
+        const data = {
+
+          name: document.getElementById("name").value,
+
+          phone: document.getElementById("phone").value,
+
+          q1: document.querySelector('input[name="q1"]:checked')?.value || "",
+
+          q2: document.getElementById("q2").value,
+
+          q3: document.getElementById("q3").value,
+
+          q4: document.getElementById("q4").value,
+
+          q5: document.getElementById("q5").value,
+
+          q6: document.getElementById("q6").value,
+
+          q7: document.getElementById("q7").value,
+
+          q8: document.getElementById("q8").value,
+
+          q9: document.getElementById("q9").value,
+
+          q10: document.getElementById("q10").value,
+
+          q11: document.getElementById("q11").value
+
+        };
+
+        try {
+
+          await fetch(scriptURL, {
+
+            method: "POST",
+
+            body: JSON.stringify(data)
+
+          });
+
+          document.getElementById("successMessage").style.display = "block";
+
+          document.getElementById("surveyForm").reset();
+
+        } catch (error) {
+
+          alert("حدث خطأ أثناء الإرسال");
+
+        }
+
+      });
+
+  </script>
+
+</body>
+
+</html>
+```
